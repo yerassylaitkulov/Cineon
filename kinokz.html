@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KinoKZ — Kazakhstan's Film Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c8a96e;
+    --gold-light: #d4b87e;
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #161616;
+    --bg4: #1c1c1c;
+    --text: #f0ede8;
+    --text2: rgba(240,237,232,0.6);
+    --text3: rgba(240,237,232,0.35);
+    --border: rgba(240,237,232,0.09);
+    --border2: rgba(240,237,232,0.16);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 7px;
+    --radius-lg: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(240,237,232,0.15); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    height: 58px;
+    gap: 24px;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text);
+    text-decoration: none;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    flex: 1;
+    padding-left: 24px;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color 0.18s, background 0.18s;
+    cursor: pointer;
+  }
+  .nav-links li a:hover, .nav-links li a.active {
+    color: var(--text);
+    background: rgba(240,237,232,0.06);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .nav-search {
+    background: rgba(240,237,232,0.05);
+    border: 0.5px solid var(--border2);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 13px;
+    color: var(--text);
+    width: 200px;
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .nav-search:focus {
+    border-color: rgba(200,169,110,0.4);
+    background: rgba(240,237,232,0.07);
+  }
+  .nav-search::placeholder { color: var(--text3); }
+
+  .btn {
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.18s;
+    border: none;
+    font-weight: 400;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 0.5px solid var(--border2);
+    color: var(--text2);
+  }
+  .btn-ghost:hover { background: rgba(240,237,232,0.06); color: var(--text); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #0a0a0a;
+    font-weight: 500;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 60px 36px 44px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .hero-left { max-width: 560px; }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 46px;
+    line-height: 1.08;
+    color: var(--text);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 400px;
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .hero-cta { display: flex; gap: 10px; align-items: center; }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    flex-shrink: 0;
+    padding-bottom: 4px;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 36px 36px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .section-more {
+    font-size: 12px;
+    color: var(--gold);
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.18s;
+  }
+  .section-more:hover { opacity: 0.75; }
+
+  /* ── FEATURED ── */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .featured-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: flex-end;
+    padding: 22px;
+    cursor: pointer;
+    transition: transform 0.25s;
+  }
+  .featured-card:hover { transform: scale(1.012); }
+
+  .featured-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.05) 55%);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(0,0,0,0.6);
+    border: 0.5px solid rgba(200,169,110,0.4);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .featured-content { position: relative; z-index: 2; }
+  .featured-genre {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .featured-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--text);
+    margin-bottom: 5px;
+    font-weight: 400;
+  }
+  .featured-dir { font-size: 12px; color: rgba(240,237,232,0.5); }
+
+  /* ── FILM GRID ── */
+  .films-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .film-card {
+    cursor: pointer;
+  }
+
+  .film-poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 10px;
+    transition: transform 0.22s;
+  }
+  .film-card:hover .film-poster { transform: translateY(-3px); }
+
+  .poster-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .poster-rating {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+  }
+
+  .poster-play {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(200,169,110,0.18);
+    border: 1.5px solid rgba(200,169,110,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .film-card:hover .poster-play { opacity: 1; }
+
+  .poster-play svg { margin-left: 2px; }
+
+  .film-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .film-meta { font-size: 11px; color: var(--text3); }
+
+  /* ── GENRES ── */
+  .genres-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .genre-pill {
+    background: rgba(240,237,232,0.04);
+    border: 0.5px solid var(--border2);
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: var(--font-body);
+  }
+  .genre-pill:hover, .genre-pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0a0a0a;
+  }
+
+  /* ── ACTIVITY ── */
+  .activity-list { display: flex; flex-direction: column; }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .activity-item:last-child { border-bottom: none; }
+
+  .activity-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .activity-text {
+    font-size: 13px;
+    color: var(--text2);
+    flex: 1;
+    line-height: 1.45;
+  }
+  .activity-text strong { color: var(--text); font-weight: 500; }
+  .activity-text em { color: var(--text3); font-style: italic; font-size: 12px; }
+
+  .activity-stars { display: flex; gap: 1px; margin-left: 8px; }
+  .star { font-size: 11px; color: var(--gold); }
+  .star.empty { color: rgba(240,237,232,0.12); }
+
+  .activity-time { font-size: 11px; color: var(--text3); flex-shrink: 0; }
+
+  /* ── PEOPLE ── */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+
+  .person-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    padding: 16px 8px;
+    border-radius: var(--radius-lg);
+    border: 0.5px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .person-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+    border: 0.5px solid rgba(240,237,232,0.1);
+    font-family: var(--font-body);
+    flex-shrink: 0;
+  }
+
+  .person-name {
+    font-size: 12px;
+    color: var(--text2);
+    text-align: center;
+    line-height: 1.35;
+    font-weight: 400;
+  }
+  .person-role {
+    font-size: 10px;
+    color: var(--text3);
+    text-align: center;
+    margin-top: -4px;
+  }
+
+  /* ── FILM PAGE ── */
+  .film-hero {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .film-hero-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    opacity: 0.15;
+  }
+
+  .film-hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg) 0%, rgba(10,10,10,0.5) 60%, transparent 100%);
+  }
+
+  .film-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 36px 32px;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    width: 100%;
+  }
+
+  .film-mini-poster {
+    width: 110px;
+    height: 164px;
+    border-radius: var(--radius);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    border: 0.5px solid var(--border2);
+  }
+
+  .film-hero-info { flex: 1; }
+  .film-page-genre {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .film-page-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .film-page-dir { font-size: 13px; color: var(--text2); margin-bottom: 14px; }
+
+  .film-meta-row {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .film-meta-tag {
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .film-meta-tag span { color: var(--text2); }
+
+  .film-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .btn-watch {
+    background: var(--gold);
+    color: #0a0a0a;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.18s;
+  }
+  .btn-watch:hover { background: var(--gold-light); }
+
+  .btn-log {
+    background: transparent;
+    border: 0.5px solid var(--border2);
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.18s;
+  }
+  .btn-log:hover { background: rgba(240,237,232,0.06); color: var(--text); }
+  .btn-log.logged { border-color: var(--gold); color: var(--gold); }
+
+  /* film body */
+  .film-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 0;
+    padding: 0 36px;
+    margin-top: 32px;
+  }
+
+  .film-main { padding-right: 36px; }
+
+  .film-logline {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  /* ratings */
+  .rating-block { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 0.5px solid var(--border); }
+  .rating-big {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .rating-stars-big { display: flex; gap: 3px; margin-bottom: 12px; }
+  .star-big { font-size: 18px; color: var(--gold); }
+  .star-big.half { opacity: 0.5; }
+  .star-big.empty { color: rgba(240,237,232,0.1); }
+
+  .rating-count { font-size: 12px; color: var(--text3); margin-bottom: 20px; }
+
+  .bar-chart { display: flex; flex-direction: column; gap: 6px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; }
+  .bar-label { font-size: 12px; color: var(--text3); width: 16px; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 5px; background: rgba(240,237,232,0.07); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.6s ease; }
+  .bar-count { font-size: 11px; color: var(--text3); width: 28px; flex-shrink: 0; }
+
+  /* reviews */
+  .reviews-section { }
+  .review-card {
+    padding: 18px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .review-card:last-child { border-bottom: none; }
+  .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .review-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500;
+  }
+  .review-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .review-date { font-size: 11px; color: var(--text3); margin-left: auto; }
+  .review-stars { display: flex; gap: 2px; }
+  .rs { font-size: 11px; color: var(--gold); }
+  .review-text { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* sidebar */
+  .film-sidebar {
+    border-left: 0.5px solid var(--border);
+    padding-left: 28px;
+    padding-bottom: 40px;
+  }
+
+  .sidebar-block { margin-bottom: 28px; }
+  .sidebar-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-stat-row {
+    display: flex;
+    gap: 0;
+  }
+  .sidebar-stat {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    border: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .sidebar-stat:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .sidebar-stat:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-left: none; }
+  .sidebar-stat:hover { background: var(--bg3); }
+  .sidebar-stat-num { font-size: 18px; font-weight: 500; color: var(--text); }
+  .sidebar-stat-lbl { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+  .crew-list { display: flex; flex-direction: column; gap: 10px; }
+  .crew-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border);
+    transition: opacity 0.15s;
+  }
+  .crew-item:last-child { border-bottom: none; }
+  .crew-item:hover { opacity: 0.75; }
+  .crew-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .crew-info { flex: 1; }
+  .crew-name { font-size: 12px; color: var(--text); font-weight: 500; }
+  .crew-role { font-size: 11px; color: var(--text3); }
+
+  .friends-row { display: flex; gap: -4px; }
+  .friend-bubble {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500;
+    border: 2px solid var(--bg);
+    margin-left: -6px;
+    cursor: pointer;
+  }
+  .friend-bubble:first-child { margin-left: 0; }
+  .friends-text { font-size: 12px; color: var(--text2); margin-top: 8px; line-height: 1.5; }
+
+  /* ── PROFILE PAGE ── */
+  .profile-header {
+    padding: 48px 36px 32px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .profile-avatar-large {
+    width: 80px; height: 80px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 500;
+    border: 0.5px solid var(--border2);
+    flex-shrink: 0;
+  }
+
+  .profile-info { flex: 1; }
+  .profile-name { font-family: var(--font-display); font-size: 30px; color: var(--text); margin-bottom: 4px; font-weight: 400; }
+  .profile-role { font-size: 13px; color: var(--gold); margin-bottom: 10px; }
+  .profile-bio { font-size: 13px; color: var(--text2); max-width: 500px; line-height: 1.7; margin-bottom: 16px; }
+  .profile-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .profile-tag {
+    background: rgba(240,237,232,0.05);
+    border: 0.5px solid var(--border2);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+  .profile-stats { display: flex; gap: 28px; padding-top: 8px; }
+  .profile-stat-num { font-size: 18px; font-weight: 500; color: var(--text); }
+  .profile-stat-lbl { font-size: 11px; color: var(--text3); }
+
+  .profile-body {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0;
+    padding: 32px 36px;
+  }
+
+  .profile-main { padding-right: 36px; }
+  .profile-sidebar { border-left: 0.5px solid var(--border); padding-left: 28px; }
+
+  /* ── UPLOAD PAGE ── */
+  .upload-page { max-width: 680px; margin: 0 auto; padding: 48px 36px; }
+  .upload-title { font-family: var(--font-display); font-size: 32px; color: var(--text); margin-bottom: 8px; font-weight: 400; }
+  .upload-sub { font-size: 13px; color: var(--text2); margin-bottom: 36px; }
+
+  .upload-form { display: flex; flex-direction: column; gap: 0; }
+  .form-group { margin-bottom: 24px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+    font-weight: 500;
+  }
+  .form-label .required { color: var(--gold); margin-left: 3px; }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: rgba(240,237,232,0.04);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(200,169,110,0.5);
+    background: rgba(240,237,232,0.06);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--text3); }
+  .form-select { cursor: pointer; }
+  .form-select option { background: #1a1a1a; }
+  .form-textarea { resize: vertical; min-height: 90px; }
+
+  .drop-zone {
+    border: 1.5px dashed rgba(240,237,232,0.18);
+    border-radius: var(--radius-lg);
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: rgba(240,237,232,0.02);
+  }
+  .drop-zone:hover {
+    border-color: rgba(200,169,110,0.4);
+    background: rgba(200,169,110,0.03);
+  }
+  .drop-icon { font-size: 32px; margin-bottom: 12px; opacity: 0.5; }
+  .drop-title { font-size: 14px; color: var(--text2); margin-bottom: 6px; font-weight: 500; }
+  .drop-sub { font-size: 12px; color: var(--text3); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .crew-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .crew-input-row .form-input { flex: 1; }
+  .crew-input-row .form-select { width: 160px; flex-shrink: 0; }
+  .btn-add-crew {
+    background: transparent;
+    border: 0.5px solid var(--border2);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: var(--font-body);
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .btn-add-crew:hover { border-color: var(--gold); color: var(--gold); }
+
+  .crew-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .crew-tag {
+    background: rgba(200,169,110,0.1);
+    border: 0.5px solid rgba(200,169,110,0.25);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .crew-tag-remove { cursor: pointer; opacity: 0.6; }
+  .crew-tag-remove:hover { opacity: 1; }
+
+  .form-submit {
+    background: var(--gold);
+    color: #0a0a0a;
+    border: none;
+    border-radius: var(--radius);
+    padding: 13px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: background 0.18s;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ── CTA FOOTER ── */
+  .cta-footer {
+    padding: 60px 36px;
+    text-align: center;
+  }
+  .cta-title { font-family: var(--font-display); font-size: 36px; color: var(--text); margin-bottom: 10px; font-weight: 400; }
+  .cta-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    width: 400px;
+    max-width: 90vw;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--text3);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.18s;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .modal-title { font-family: var(--font-display); font-size: 24px; color: var(--text); margin-bottom: 6px; font-weight: 400; }
+  .modal-sub { font-size: 13px; color: var(--text2); margin-bottom: 24px; }
+
+  .modal-tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 0.5px solid var(--border); }
+  .modal-tab {
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -0.5px;
+    transition: all 0.18s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: var(--font-body);
+  }
+  .modal-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .modal-form { display: flex; flex-direction: column; gap: 14px; }
+
+  .divider { text-align: center; font-size: 12px; color: var(--text3); position: relative; }
+  .divider::before, .divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 42%;
+    height: 0.5px;
+    background: var(--border2);
+  }
+  .divider::before { left: 0; }
+  .divider::after { right: 0; }
+
+  .btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: rgba(240,237,232,0.05);
+    border: 0.5px solid var(--border2);
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.18s;
+  }
+  .btn-google:hover { background: rgba(240,237,232,0.08); color: var(--text); }
+
+  /* ── SEARCH RESULTS ── */
+  .search-results { padding: 32px 36px; }
+  .search-heading { font-family: var(--font-display); font-size: 28px; color: var(--text); margin-bottom: 6px; font-weight: 400; }
+  .search-sub { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--bg3);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 12px 22px;
+    font-size: 13px;
+    color: var(--text);
+    z-index: 300;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page.active > * { animation: fadeUp 0.35s ease both; }
+  .page.active > *:nth-child(2) { animation-delay: 0.04s; }
+  .page.active > *:nth-child(3) { animation-delay: 0.08s; }
+  .page.active > *:nth-child(4) { animation-delay: 0.12s; }
+  .page.active > *:nth-child(5) { animation-delay: 0.16s; }
+  .page.active > *:nth-child(6) { animation-delay: 0.20s; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 28px 36px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo { font-family: var(--font-display); font-size: 17px; color: var(--text2); }
+  .footer-logo span { color: var(--gold); }
+  .footer-text { font-size: 12px; color: var(--text3); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 12px; color: var(--text3); text-decoration: none; cursor: pointer; transition: color 0.18s; }
+  .footer-links a:hover { color: var(--text2); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">Kino<span>KZ</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Discover</a></li>
+    <li><a onclick="showPage('films')" id="nav-films">Films</a></li>
+    <li><a onclick="showPage('people')" id="nav-people">People</a></li>
+    <li><a onclick="showPage('upload')" id="nav-upload">Upload</a></li>
+  </ul>
+  <div class="nav-right">
+    <input class="nav-search" type="text" placeholder="Search films, people..." id="searchInput" oninput="handleSearch(this.value)" />
+    <button class="btn btn-ghost" onclick="openModal()">Sign in</button>
+    <button class="btn btn-gold" onclick="showPage('upload')">+ Upload film</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════ HOME PAGE ══════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Kazakhstan's film community</div>
+      <h1>Where local cinema<br><em>finds its audience</em></h1>
+      <p class="hero-sub">Upload your film, find your crew, get discovered. The home for Kazakhstani filmmakers and the people who love their work.</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold" style="padding:10px 24px;font-size:14px;" onclick="showPage('upload')">Upload your film</button>
+        <button class="btn btn-ghost" style="padding:10px 20px;font-size:14px;" onclick="openModal()">Join the community</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">312</div>
+        <div class="stat-label">Films uploaded</div>
+      </div>
+      <div>
+        <div class="stat-num">1,840</div>
+        <div class="stat-label">Members</div>
+      </div>
+      <div>
+        <div class="stat-num">47</div>
+        <div class="stat-label">Cities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Featured this week</div>
+    </div>
+    <div class="featured-grid">
+      <div class="featured-card" style="background:#1c2a1e;" onclick="showFilmPage('wind')">
+        <div class="featured-card-overlay"></div>
+        <div class="featured-badge">★ 4.2</div>
+        <div class="featured-content">
+          <div class="featured-genre">Drama · 24 min</div>
+          <div class="featured-title">Жел / The Wind</div>
+          <div class="featured-dir">dir. Aizat Nurlanova · Almaty, 2024</div>
+        </div>
+      </div>
+      <div class="featured-card" style="background:#1f1c2a;" onclick="showFilmPage('steppe')">
+        <div class="featured-card-overlay"></div>
+        <div class="featured-badge">★ 3.8</div>
+        <div class="featured-content">
+          <div class="featured-genre">Documentary · 38 min</div>
+          <div class="featured-title">Дала / Steppe</div>
+          <div class="featured-dir">dir. Bekzat Seitkali · Astana, 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New arrivals -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">New arrivals</div>
+      <a class="section-more" onclick="showPage('films')">See all →</a>
+    </div>
+    <div class="films-grid" id="home-films-grid"></div>
+  </div>
+
+  <!-- Genres -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Browse by genre</div>
+    </div>
+    <div class="genres-row" id="home-genres"></div>
+  </div>
+
+  <!-- Activity -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Recent activity</div>
+      <a class="section-more">See all →</a>
+    </div>
+    <div class="activity-list" id="home-activity"></div>
+  </div>
+
+  <!-- People -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Spotlight: filmmakers to follow</div>
+      <a class="section-more" onclick="showPage('people')">See all →</a>
+    </div>
+    <div class="people-grid" id="home-people"></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-footer">
+    <div class="cta-title">Your film belongs here.</div>
+    <p class="cta-sub">Upload your work, credit your crew, find your audience.</p>
+    <button class="btn btn-gold" style="padding:13px 36px;font-size:14px;" onclick="showPage('upload')">Upload your film</button>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Kino<span>KZ</span></div>
+    <div class="footer-text">© 2025 KinoKZ. Supporting Kazakhstani cinema.</div>
+    <div class="footer-links">
+      <a>About</a><a>Contact</a><a>Terms</a><a>Privacy</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════ FILMS PAGE ══════════════════════════════════ -->
+<div class="page" id="page-films">
+  <div class="section" style="border-top: 0.5px solid var(--border);">
+    <div class="section-header" style="margin-bottom:8px;">
+      <div style="font-family:var(--font-display);font-size:28px;color:var(--text);font-weight:400;">All Films</div>
+    </div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:22px;">312 films from Kazakhstani filmmakers</p>
+    <div class="genres-row" id="films-genres" style="margin-bottom:28px;"></div>
+    <div class="films-grid" id="films-grid" style="grid-template-columns:repeat(6,1fr);"></div>
+  </div>
+  <footer>
+    <div class="footer-logo">Kino<span>KZ</span></div>
+    <div class="footer-text">© 2025 KinoKZ</div>
+    <div class="footer-links"><a>About</a><a>Contact</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════ FILM DETAIL PAGE ══════════════════════════════════ -->
+<div class="page" id="page-film-detail">
+  <div class="film-hero" id="film-hero">
+    <div class="film-hero-bg" id="film-hero-bg"></div>
+    <div class="film-hero-gradient"></div>
+    <div class="film-hero-content">
+      <div class="film-mini-poster" id="film-mini-poster"></div>
+      <div class="film-hero-info">
+        <div class="film-page-genre" id="film-detail-genre"></div>
+        <div class="film-page-title" id="film-detail-title"></div>
+        <div class="film-page-dir" id="film-detail-dir"></div>
+        <div class="film-meta-row" id="film-detail-meta"></div>
+        <div class="film-actions">
+          <button class="btn-watch" onclick="showToast('Opening film player...')">▶ Watch Film</button>
+          <button class="btn-log" id="btn-log-film" onclick="toggleLog()">+ Log this film</button>
+          <button class="btn btn-ghost" onclick="showToast('Added to watchlist!')">☆ Watchlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="film-body">
+    <div class="film-main">
+      <p class="film-logline" id="film-detail-logline"></p>
+
+      <div class="rating-block">
+        <div class="section-title" style="margin-bottom:18px;">Ratings</div>
+        <div style="display:flex;gap:32px;align-items:flex-start;">
+          <div>
+            <div class="rating-big" id="film-detail-rating"></div>
+            <div class="rating-stars-big" id="film-detail-stars"></div>
+            <div class="rating-count" id="film-detail-rcount"></div>
+          </div>
+          <div class="bar-chart" style="flex:1;" id="film-detail-bars"></div>
+        </div>
+      </div>
+
+      <div class="reviews-section">
+        <div class="section-header" style="margin-bottom:4px;">
+          <div class="section-title">Reviews</div>
+        </div>
+        <div id="film-detail-reviews"></div>
+      </div>
+    </div>
+
+    <div class="film-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Stats</div>
+        <div class="sidebar-stat-row" id="film-detail-stats"></div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Watched by friends</div>
+        <div class="friends-row" id="film-detail-friends"></div>
+        <div class="friends-text" id="film-detail-friends-text"></div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Crew</div>
+        <div class="crew-list" id="film-detail-crew"></div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Cast</div>
+        <div class="crew-list" id="film-detail-cast"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="margin-top:40px;">
+    <div class="footer-logo">Kino<span>KZ</span></div>
+    <div class="footer-text">© 2025 KinoKZ</div>
+    <div class="footer-links"><a>About</a><a>Contact</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════ PEOPLE PAGE ══════════════════════════════════ -->
+<div class="page" id="page-people">
+  <div class="section" style="border-top:0.5px solid var(--border);">
+    <div class="section-header" style="margin-bottom:8px;">
+      <div style="font-family:var(--font-display);font-size:28px;color:var(--text);font-weight:400;">People</div>
+    </div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:28px;">Filmmakers, editors, cinematographers, writers and more</p>
+    <div class="people-grid" id="people-grid" style="grid-template-columns:repeat(4,1fr);gap:16px;"></div>
+  </div>
+  <footer>
+    <div class="footer-logo">Kino<span>KZ</span></div>
+    <div class="footer-text">© 2025 KinoKZ</div>
+    <div class="footer-links"><a>About</a><a>Contact</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════ PROFILE PAGE ══════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="profile-header">
+    <div class="profile-avatar-large" id="profile-avatar"></div>
+    <div class="profile-info">
+      <div class="profile-name" id="profile-name"></div>
+      <div class="profile-role" id="profile-role"></div>
+      <div class="profile-bio" id="profile-bio"></div>
+      <div class="profile-tags" id="profile-tags"></div>
+      <div class="profile-stats" style="margin-top:16px;" id="profile-stats"></div>
+    </div>
+    <button class="btn btn-ghost" onclick="showToast('Follow request sent!')">Follow</button>
+  </div>
+  <div class="profile-body">
+    <div class="profile-main">
+      <div class="section-title" style="margin-bottom:18px;">Films</div>
+      <div class="films-grid" id="profile-films" style="grid-template-columns:repeat(4,1fr);"></div>
+    </div>
+    <div class="profile-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Also known for</div>
+        <div id="profile-skills" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="sidebar-block" style="margin-top:24px;">
+        <div class="sidebar-label">Location</div>
+        <div id="profile-location" style="font-size:13px;color:var(--text2);"></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">Kino<span>KZ</span></div>
+    <div class="footer-text">© 2025 KinoKZ</div>
+    <div class="footer-links"><a>About</a><a>Contact</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════ UPLOAD PAGE ══════════════════════════════════ -->
+<div class="page" id="page-upload">
+  <div class="upload-page">
+    <div class="upload-title">Upload your film</div>
+    <p class="upload-sub">Share your work with Kazakhstan's growing cinema community.</p>
+
+    <div class="upload-form">
+
+      <div class="form-group">
+        <div class="drop-zone" onclick="showToast('File picker opened')">
+          <div class="drop-icon">🎬</div>
+          <div class="drop-title">Drop your film file here</div>
+          <div class="drop-sub">MP4, MOV, AVI · Max 4GB · 1080p recommended</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Film title <span class="required">*</span></label>
+        <input class="form-input" type="text" placeholder="e.g. Таңертең / Morning" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Title in Kazakh</label>
+        <input class="form-input" type="text" placeholder="Қазақша атауы" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Logline <span class="required">*</span></label>
+        <textarea class="form-textarea" placeholder="A one or two sentence description of your film..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Genre <span class="required">*</span></label>
+          <select class="form-select">
+            <option value="">Select genre</option>
+            <option>Drama</option>
+            <option>Documentary</option>
+            <option>Short film</option>
+            <option>Experimental</option>
+            <option>Animation</option>
+            <option>Thriller</option>
+            <option>Comedy</option>
+            <option>Horror</option>
+            <option>Music video</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Year <span class="required">*</span></label>
+          <input class="form-input" type="number" placeholder="2025" min="1990" max="2026" />
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:24px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Duration (minutes)</label>
+          <input class="form-input" type="number" placeholder="e.g. 24" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">City of production</label>
+          <input class="form-input" type="text" placeholder="e.g. Almaty" />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:24px;">
+        <label class="form-label">Poster image</label>
+        <div class="drop-zone" style="padding:28px;" onclick="showToast('Image picker opened')">
+          <div class="drop-icon" style="font-size:22px;">🖼️</div>
+          <div class="drop-title" style="font-size:13px;">Upload poster</div>
+          <div class="drop-sub">JPG, PNG · Min 600×900px</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Crew members</label>
+        <div class="crew-input-row">
+          <input class="form-input" type="text" placeholder="Full name" id="crew-name-input" />
+          <select class="form-select" id="crew-role-input">
+            <option>Director</option>
+            <option>Cinematographer</option>
+            <option>Editor</option>
+            <option>Producer</option>
+            <option>Sound designer</option>
+            <option>Screenwriter</option>
+            <option>Composer</option>
+            <option>Art director</option>
+          </select>
+          <button class="btn-add-crew" onclick="addCrew()">+ Add</button>
+        </div>
+        <div class="crew-tags" id="crew-tags"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Cast members</label>
+        <div class="crew-input-row">
+          <input class="form-input" type="text" placeholder="Actor name" id="cast-name-input" />
+          <input class="form-input" type="text" placeholder="Character name" id="cast-char-input" />
+          <button class="btn-add-crew" onclick="addCast()">+ Add</button>
+        </div>
+        <div class="crew-tags" id="cast-tags"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your contact (for networking)</label>
+        <input class="form-input" type="text" placeholder="Instagram, email, or phone number" />
+      </div>
+
+      <button class="form-submit" onclick="handleSubmit()">Submit film for review</button>
+
+    </div>
+  </div>
+  <footer style="margin-top:40px;">
+    <div class="footer-logo">Kino<span>KZ</span></div>
+    <div class="footer-text">© 2025 KinoKZ</div>
+    <div class="footer-links"><a>About</a><a>Contact</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════ SEARCH PAGE ══════════════════════════════════ -->
+<div class="page" id="page-search">
+  <div class="search-results">
+    <div class="search-heading" id="search-heading"></div>
+    <p class="search-sub" id="search-sub"></p>
+    <div class="films-grid" id="search-films" style="margin-bottom:32px;"></div>
+    <div class="section-title" style="margin-bottom:16px;" id="search-people-label"></div>
+    <div class="people-grid" id="search-people" style="grid-template-columns:repeat(4,1fr);gap:16px;"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ SIGN IN MODAL ══════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title">Welcome back</div>
+    <p class="modal-sub">Join Kazakhstan's cinema community.</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('signin',this)">Sign in</button>
+      <button class="modal-tab" onclick="switchTab('signup',this)">Create account</button>
+    </div>
+    <div class="modal-form" id="modal-signin">
+      <button class="btn-google">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <div class="divider">or</div>
+      <input class="form-input" type="tel" placeholder="+7 (___) ___-__-__" />
+      <input class="form-input" type="password" placeholder="Password" />
+      <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="closeModal();showToast('Welcome back!')">Sign in</button>
+    </div>
+    <div class="modal-form" id="modal-signup" style="display:none;">
+      <button class="btn-google">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Sign up with Google
+      </button>
+      <div class="divider">or</div>
+      <input class="form-input" type="text" placeholder="Full name" />
+      <input class="form-input" type="tel" placeholder="+7 (___) ___-__-__" />
+      <input class="form-input" type="password" placeholder="Password" />
+      <button class="btn btn-gold" style="width:100%;padding:11px;" onclick="closeModal();showToast('Account created! Welcome to KinoKZ 🎬')">Create account</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const COLORS = [
+  { bg:'#1c2a1e', fg:'#6bba8a' },
+  { bg:'#1f1c2a', fg:'#9b8ad4' },
+  { bg:'#2a1a18', fg:'#d48a80' },
+  { bg:'#1a2218', fg:'#7ab86b' },
+  { bg:'#221a2a', fg:'#b87ed4' },
+  { bg:'#1e2020', fg:'#8abbd4' },
+  { bg:'#2a221a', fg:'#d4b87e' },
+  { bg:'#1a1c2a', fg:'#7e8ad4' },
+];
+
+const FILMS = [
+  { id:'wind', title:'Жел / The Wind', dir:'Aizat Nurlanova', year:2024, duration:24, genre:'Drama', rating:4.2, city:'Almaty', bg:'#1c2a1e', logline:'A young woman returns to her childhood village after a decade in the city, only to find the landscape she remembered has been reshaped by silence and absence.', ratingDist:[8,22,48,156,92], reviews:[{name:'Damir N.',initials:'DN',col:COLORS[0],date:'3 days ago',stars:4,text:'Genuinely striking debut. The long takes in the final act are extraordinary.'},  {name:'Marat K.',initials:'MK',col:COLORS[2],date:'1 week ago',stars:5,text:'One of the most emotionally precise short films I have seen from a Kazakhstani filmmaker. Nurlanova has a real voice.'}], crew:[{name:'Aizat Nurlanova',role:'Director',col:COLORS[0]},{name:'Erlan Akhmetov',role:'Editor',col:COLORS[2]},{name:'Zulfiya Marat',role:'Cinematographer',col:COLORS[3]}], cast:[{name:'Saulе Bekova',role:'Aigerim',col:COLORS[1]},{name:'Temirlan Osserov',role:'Father',col:COLORS[4]}], viewers:326, reviews_count:14 },
+  { id:'steppe', title:'Дала / Steppe', dir:'Bekzat Seitkali', year:2024, duration:38, genre:'Documentary', rating:3.8, city:'Astana', bg:'#1f1c2a', logline:'Following three nomadic families across the Kazakh steppe over a single summer, this documentary quietly asks what it means to belong to a land that cannot be owned.', ratingDist:[12,30,64,98,44], reviews:[{name:'Zarina A.',initials:'ZA',col:COLORS[1],date:'5 days ago',stars:4,text:'The cinematography is breathtaking. Could have been tighter in the second act but overall a moving piece.'}], crew:[{name:'Bekzat Seitkali',role:'Director · DP',col:COLORS[1]},{name:'Nuray Kaliyeva',role:'Sound',col:COLORS[5]}], cast:[], viewers:218, reviews_count:9 },
+  { id:'morning', title:'Таңертең', dir:'Asel Seitkova', year:2024, duration:18, genre:'Drama', rating:4.1, city:'Shymkent', bg:'#1a2030', logline:'A single morning in the life of a hospital cleaner in Shymkent. No drama, no resolution — just time, passing.', ratingDist:[4,14,38,110,60], reviews:[{name:'Marat K.',initials:'MK',col:COLORS[2],date:'2 weeks ago',stars:4,text:'Slow cinema at its finest. Every frame is composed with incredible patience.'}], crew:[{name:'Asel Seitkova',role:'Director',col:COLORS[3]},{name:'Daniyar Kassym',role:'Screenwriter',col:COLORS[4]}], cast:[{name:'Gulshat Omirbek',role:'Lyazzat',col:COLORS[5]}], viewers:184, reviews_count:7 },
+  { id:'city', title:'Қала Шуы', dir:'Ruslan Dzhaksybekov', year:2024, duration:32, genre:'Thriller', rating:3.6, city:'Almaty', bg:'#2a1a18', logline:'A sound engineer begins hearing a signal in his recordings that cannot be explained. A paranoid thriller set across Almaty\'s underground music scene.', ratingDist:[18,44,72,60,30], reviews:[], crew:[{name:'Ruslan Dzhaksybekov',role:'Director',col:COLORS[6]},{name:'Erlan Akhmetov',role:'Editor',col:COLORS[2]}], cast:[], viewers:142, reviews_count:4 },
+  { id:'lullaby', title:'Бесік Жыры', dir:'Aliya Duisenbek', year:2024, duration:12, genre:'Experimental', rating:4.4, city:'Almaty', bg:'#1a2218', logline:'A meditation on memory and the Kazakh lullaby form, weaving archive footage, performance, and original music into something that resists easy description.', ratingDist:[3,8,24,80,110], reviews:[{name:'Zarina A.',initials:'ZA',col:COLORS[1],date:'1 month ago',stars:5,text:'A genuinely moving piece of experimental work. The use of bесік жыры recordings is inspired.'}], crew:[{name:'Aliya Duisenbek',role:'Director',col:COLORS[3]},{name:'Nuray Kaliyeva',role:'Sound designer',col:COLORS[5]}], cast:[], viewers:411, reviews_count:22 },
+  { id:'steppe2', title:'Алтын Дала', dir:'Baurzhan Mukanov', year:2023, duration:54, genre:'Documentary', rating:3.9, city:'Karaganda', bg:'#221a2a', logline:'A portrait of Kazakhstan\'s great steppe through the eyes of its oldest living inhabitants, recorded over three years.', ratingDist:[10,28,55,88,40], reviews:[], crew:[{name:'Baurzhan Mukanov',role:'Director · DP',col:COLORS[6]}], cast:[], viewers:267, reviews_count:11 },
+  { id:'ice', title:'Мұз Үстінде', dir:'Dinara Smagulova', year:2024, duration:27, genre:'Drama', rating:4.0, city:'Nur-Sultan', bg:'#1e2020', logline:'Two figure skaters from rival rinks fall into an unlikely friendship during a blizzard that shuts down the city.', ratingDist:[6,18,44,120,68], reviews:[], crew:[{name:'Dinara Smagulova',role:'Director',col:COLORS[7]},{name:'Zulfiya Marat',role:'Cinematographer',col:COLORS[3]}], cast:[], viewers:295, reviews_count:13 },
+  { id:'road', title:'Жол / Road', dir:'Arman Bekzhanov', year:2023, duration:45, genre:'Drama', rating:3.7, city:'Atyrau', bg:'#2a1c1a', logline:'A trucker crosses the country alone, stopping at petrol stations, roadside cafes and forgotten villages.', ratingDist:[14,36,60,72,34], reviews:[], crew:[{name:'Arman Bekzhanov',role:'Director',col:COLORS[0]}], cast:[], viewers:156, reviews_count:6 },
+];
+
+const PEOPLE = [
+  { id:'aizat', name:'Aizat Nurlanova', initials:'AN', role:'Director', bio:'Award-winning short film director based in Almaty. Known for long-take drama and quiet, precise storytelling.', city:'Almaty', col:COLORS[0], films:['wind','morning'], skills:['Writing','Producing'] },
+  { id:'bekzat', name:'Bekzat Seitkali', initials:'BS', role:'Director · DP', bio:'Documentary filmmaker and cinematographer. Spent three years shooting across the Kazakh steppe.', city:'Astana', col:COLORS[1], films:['steppe','steppe2'], skills:['Photography','Colour grading'] },
+  { id:'erlan', name:'Erlan Akhmetov', initials:'EA', role:'Editor', bio:'Freelance editor with credits across drama and documentary. Open to new projects.', city:'Almaty', col:COLORS[2], films:['wind','city'], skills:['Colour grading','VFX'] },
+  { id:'zulfiya', name:'Zulfiya Marat', initials:'ZM', role:'Cinematographer', bio:'DP specialising in natural light and handheld work. Trained at ВКСА Almaty.', city:'Almaty', col:COLORS[3], films:['wind','ice'], skills:['Gaffer','Photography'] },
+  { id:'daniyar', name:'Daniyar Kassym', initials:'DK', role:'Screenwriter', bio:'Screenwriter and playwright. Has written six produced short films and two stage plays.', city:'Almaty', col:COLORS[4], films:['morning','road'], skills:['Playwright','Story consulting'] },
+  { id:'nuray', name:'Nuray Kaliyeva', initials:'NK', role:'Sound designer', bio:'Sound designer and composer. Works across fiction, documentary and experimental forms.', city:'Karaganda', col:COLORS[5], films:['steppe','lullaby'], skills:['Composition','Field recording'] },
+  { id:'aliya', name:'Aliya Duisenbek', initials:'AD', role:'Director', bio:'Experimental filmmaker working at the intersection of music, archive and performance.', city:'Almaty', col:COLORS[3], films:['lullaby'], skills:['Musician','Performance'] },
+  { id:'baurzhan', name:'Baurzhan Mukanov', initials:'BM', role:'Director · DP', bio:'Documentary director and cinematographer from Karaganda. Three-year project on Kazakh steppe elders.', city:'Karaganda', col:COLORS[6], films:['steppe2'], skills:['Photography','Archive research'] },
+];
+
+const GENRES = ['All','Drama','Documentary','Short film','Experimental','Animation','Thriller','Comedy','Horror','Music video'];
+const ACTIVITY = [
+  { initials:'DN', col:COLORS[0], text:'<strong>Damir N.</strong> watched <strong>Жел / The Wind</strong> and left a review', stars:4, time:'2h ago' },
+  { initials:'ZA', col:COLORS[1], text:'<strong>Zarina A.</strong> added <strong>Алтын Дала</strong> to her watchlist', stars:0, time:'4h ago' },
+  { initials:'MK', col:COLORS[2], text:'<strong>Marat K.</strong> logged <strong>Бесік Жыры</strong> — <em>"A genuinely moving piece of experimental work."</em>', stars:5, time:'6h ago' },
+  { initials:'AS', col:COLORS[3], text:'<strong>Asel S.</strong> uploaded a new film — <strong>Таңертең</strong>', stars:0, time:'Yesterday' },
+  { initials:'BM', col:COLORS[6], text:'<strong>Baurzhan M.</strong> reviewed <strong>Мұз Үстінде</strong>', stars:3, time:'2 days ago' },
+];
+
+// ── RENDER HELPERS ──
+function filmCard(film, onclick) {
+  return `<div class="film-card" onclick="${onclick}">
+    <div class="film-poster">
+      <div class="poster-inner" style="background:${film.bg};">
+        <div class="poster-rating">${film.rating} ★</div>
+        <div class="poster-play"><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M1 1L11 7L1 13V1Z" fill="#c8a96e"/></svg></div>
+      </div>
+    </div>
+    <div class="film-title">${film.title}</div>
+    <div class="film-meta">${film.year} · ${film.duration} min · ${film.genre}</div>
+  </div>`;
+}
+
+function personCard(p, onclick, wide) {
+  return `<div class="person-card" onclick="${onclick}" style="${wide?'align-items:flex-start;flex-direction:row;gap:14px;':''}">
+    <div class="avatar" style="background:${p.col.bg};color:${p.col.fg};${wide?'flex-shrink:0;':''}">${p.initials}</div>
+    <div>
+      <div class="person-name" style="${wide?'text-align:left;font-size:14px;color:var(--text);':''}"> ${p.name}</div>
+      <div class="person-role" style="${wide?'text-align:left;margin-top:3px;':''}"> ${p.role}</div>
+      ${wide ? `<div style="font-size:12px;color:var(--text3);margin-top:4px;">${p.city}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function starsHtml(n) {
+  let h = '';
+  for (let i=1;i<=5;i++) h += `<span class="star${i>n?' empty':''}"">★</span>`;
+  return h;
+}
+
+// ── INIT ──
+function initHome() {
+  // films grid
+  document.getElementById('home-films-grid').innerHTML = FILMS.slice(0,5).map(f => filmCard(f, `showFilmPage('${f.id}')`)).join('');
+  // genres
+  document.getElementById('home-genres').innerHTML = GENRES.map((g,i) => `<button class="genre-pill${i===0?' active':''}" onclick="filterGenre('${g}',this,'home-films-grid')">${g}</button>`).join('');
+  // activity
+  document.getElementById('home-activity').innerHTML = ACTIVITY.map(a => `
+    <div class="activity-item">
+      <div class="activity-avatar" style="background:${a.col.bg};color:${a.col.fg};">${a.initials}</div>
+      <div class="activity-text">${a.text}</div>
+      ${a.stars ? `<div class="activity-stars">${starsHtml(a.stars)}</div>` : ''}
+      <div class="activity-time">${a.time}</div>
+    </div>`).join('');
+  // people
+  document.getElementById('home-people').innerHTML = PEOPLE.slice(0,6).map(p => personCard(p, `showProfilePage('${p.id}')`, false)).join('');
+}
+
+function initFilmsPage() {
+  document.getElementById('films-genres').innerHTML = GENRES.map((g,i) => `<button class="genre-pill${i===0?' active':''}" onclick="filterGenre('${g}',this,'films-grid')">${g}</button>`).join('');
+  document.getElementById('films-grid').innerHTML = FILMS.map(f => filmCard(f, `showFilmPage('${f.id}')`)).join('');
+}
+
+function initPeoplePage() {
+  document.getElementById('people-grid').innerHTML = PEOPLE.map(p => personCard(p, `showProfilePage('${p.id}')`, true)).join('');
+}
+
+// ── NAVIGATION ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+
+  if (name === 'home') initHome();
+  if (name === 'films') initFilmsPage();
+  if (name === 'people') initPeoplePage();
+}
+
+function showFilmPage(id) {
+  const film = FILMS.find(f => f.id === id);
+  if (!film) return;
+
+  document.getElementById('film-hero').style.background = film.bg;
+  document.getElementById('film-hero-bg').textContent = '🎬';
+  document.getElementById('film-mini-poster').style.background = film.bg;
+  document.getElementById('film-mini-poster').textContent = '🎬';
+  document.getElementById('film-detail-genre').textContent = film.genre + ' · ' + film.duration + ' min';
+  document.getElementById('film-detail-title').textContent = film.title;
+  document.getElementById('film-detail-dir').textContent = 'dir. ' + film.dir + ' · ' + film.city + ', ' + film.year;
+  document.getElementById('film-detail-meta').innerHTML = `
+    <div class="film-meta-tag">Duration <span>${film.duration} min</span></div>
+    <div class="film-meta-tag">Year <span>${film.year}</span></div>
+    <div class="film-meta-tag">City <span>${film.city}</span></div>`;
+  document.getElementById('film-detail-logline').textContent = film.logline;
+  document.getElementById('film-detail-rating').textContent = film.rating.toFixed(1);
+
+  // stars
+  const full = Math.floor(film.rating), half = film.rating % 1 >= 0.5;
+  let sh = '';
+  for (let i=1;i<=5;i++) {
+    if (i<=full) sh += '<span class="star-big">★</span>';
+    else if (i===full+1 && half) sh += '<span class="star-big half">★</span>';
+    else sh += '<span class="star-big empty">★</span>';
+  }
+  document.getElementById('film-detail-stars').innerHTML = sh;
+
+  const total = film.ratingDist.reduce((a,b)=>a+b,0);
+  document.getElementById('film-detail-rcount').textContent = total + ' ratings';
+
+  // bar chart
+  const max = Math.max(...film.ratingDist);
+  document.getElementById('film-detail-bars').innerHTML = film.ratingDist.map((v,i) =>
+    `<div class="bar-row">
+      <div class="bar-label">${5-i}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div>
+      <div class="bar-count">${v}</div>
+    </div>`).join('');
+
+  // stats
+  document.getElementById('film-detail-stats').innerHTML = `
+    <div class="sidebar-stat"><div class="sidebar-stat-num">${film.viewers}</div><div class="sidebar-stat-lbl">Viewers</div></div>
+    <div class="sidebar-stat"><div class="sidebar-stat-num">${film.reviews_count}</div><div class="sidebar-stat-lbl">Reviews</div></div>`;
+
+  // friends
+  const friends = PEOPLE.slice(0,3);
+  document.getElementById('film-detail-friends').innerHTML = friends.map(p =>
+    `<div class="friend-bubble" style="background:${p.col.bg};color:${p.col.fg};">${p.initials}</div>`).join('');
+  document.getElementById('film-detail-friends-text').textContent = friends.map(p=>p.name.split(' ')[0]).join(', ') + ' watched this film.';
+
+  // crew
+  document.getElementById('film-detail-crew').innerHTML = film.crew.map(c =>
+    `<div class="crew-item" onclick="showProfileByName('${c.name}')">
+      <div class="crew-avatar" style="background:${c.col.bg};color:${c.col.fg};">${c.initials||c.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+      <div class="crew-info"><div class="crew-name">${c.name}</div><div class="crew-role">${c.role}</div></div>
+    </div>`).join('');
+
+  // cast
+  document.getElementById('film-detail-cast').innerHTML = film.cast.length ?
+    film.cast.map(c =>
+      `<div class="crew-item">
+        <div class="crew-avatar" style="background:${c.col.bg};color:${c.col.fg};">${c.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div class="crew-info"><div class="crew-name">${c.name}</div><div class="crew-role">${c.role}</div></div>
+      </div>`).join('')
+    : '<div style="font-size:12px;color:var(--text3);">No cast listed</div>';
+
+  // reviews
+  document.getElementById('film-detail-reviews').innerHTML = film.reviews.length ?
+    film.reviews.map(r => `
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:${r.col.bg};color:${r.col.fg};">${r.initials}</div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-stars">${[...Array(5)].map((_,i)=>`<span class="rs" style="${i>=r.stars?'color:rgba(240,237,232,0.12)':''}">★</span>`).join('')}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+        <div class="review-text">${r.text}</div>
+      </div>`).join('')
+    : '<div style="font-size:13px;color:var(--text3);padding:16px 0;">No reviews yet. Be the first.</div>';
+
+  document.getElementById('btn-log-film').classList.remove('logged');
+  document.getElementById('btn-log-film').textContent = '+ Log this film';
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-film-detail').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showProfilePage(id) {
+  const person = PEOPLE.find(p => p.id === id);
+  if (!person) return;
+
+  document.getElementById('profile-avatar').style.background = person.col.bg;
+  document.getElementById('profile-avatar').style.color = person.col.fg;
+  document.getElementById('profile-avatar').textContent = person.initials;
+  document.getElementById('profile-name').textContent = person.name;
+  document.getElementById('profile-role').textContent = person.role;
+  document.getElementById('profile-bio').textContent = person.bio;
+  document.getElementById('profile-location').textContent = '📍 ' + person.city + ', Kazakhstan';
+
+  const personFilms = person.films.map(fid => FILMS.find(f=>f.id===fid)).filter(Boolean);
+  document.getElementById('profile-films').innerHTML = personFilms.map(f => filmCard(f, `showFilmPage('${f.id}')`)).join('');
+
+  document.getElementById('profile-tags').innerHTML = [person.role, ...person.skills].map(s =>
+    `<div class="profile-tag">${s}</div>`).join('');
+
+  document.getElementById('profile-stats').innerHTML = `
+    <div><div class="profile-stat-num">${personFilms.length}</div><div class="profile-stat-lbl">Films</div></div>
+    <div><div class="profile-stat-num">${Math.floor(Math.random()*200)+20}</div><div class="profile-stat-lbl">Followers</div></div>
+    <div><div class="profile-stat-num">${Math.floor(Math.random()*100)+5}</div><div class="profile-stat-lbl">Following</div></div>`;
+
+  document.getElementById('profile-skills').innerHTML = person.skills.map(s =>
+    `<div style="font-size:13px;color:var(--text2);padding:8px 0;border-bottom:0.5px solid var(--border);">${s}</div>`).join('');
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-profile').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showProfileByName(name) {
+  const person = PEOPLE.find(p => p.name === name);
+  if (person) showProfilePage(person.id);
+}
+
+// ── GENRE FILTER ──
+function filterGenre(genre, btn, gridId) {
+  btn.closest('.genres-row').querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = genre === 'All' ? FILMS : FILMS.filter(f => f.genre === genre);
+  document.getElementById(gridId).innerHTML = filtered.map(f => filmCard(f, `showFilmPage('${f.id}')`)).join('');
+}
+
+// ── SEARCH ──
+let searchTimer;
+function handleSearch(val) {
+  clearTimeout(searchTimer);
+  if (!val.trim()) { showPage('home'); return; }
+  searchTimer = setTimeout(() => {
+    const q = val.toLowerCase();
+    const films = FILMS.filter(f => f.title.toLowerCase().includes(q) || f.dir.toLowerCase().includes(q) || f.genre.toLowerCase().includes(q));
+    const people = PEOPLE.filter(p => p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q));
+
+    document.getElementById('search-heading').textContent = 'Results for "' + val + '"';
+    document.getElementById('search-sub').textContent = films.length + ' films, ' + people.length + ' people';
+    document.getElementById('search-films').innerHTML = films.length ? films.map(f => filmCard(f, `showFilmPage('${f.id}')`)).join('') : '<div style="font-size:13px;color:var(--text3);">No films found.</div>';
+    document.getElementById('search-people-label').textContent = people.length ? 'People' : '';
+    document.getElementById('search-people').innerHTML = people.map(p => personCard(p, `showProfilePage('${p.id}')`, true)).join('');
+
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-search').classList.add('active');
+    window.scrollTo(0,0);
+  }, 300);
+}
+
+// ── LOG TOGGLE ──
+function toggleLog() {
+  const btn = document.getElementById('btn-log-film');
+  const logged = btn.classList.toggle('logged');
+  btn.textContent = logged ? '✓ Logged' : '+ Log this film';
+  showToast(logged ? 'Added to your logged films!' : 'Removed from logged films');
+}
+
+// ── UPLOAD ──
+let crewList = [], castList = [];
+
+function addCrew() {
+  const name = document.getElementById('crew-name-input').value.trim();
+  const role = document.getElementById('crew-role-input').value;
+  if (!name) return;
+  crewList.push({name, role});
+  document.getElementById('crew-name-input').value = '';
+  renderCrewTags();
+}
+
+function addCast() {
+  const name = document.getElementById('cast-name-input').value.trim();
+  const char = document.getElementById('cast-char-input').value.trim();
+  if (!name) return;
+  castList.push({name, char});
+  document.getElementById('cast-name-input').value = '';
+  document.getElementById('cast-char-input').value = '';
+  renderCastTags();
+}
+
+function renderCrewTags() {
+  document.getElementById('crew-tags').innerHTML = crewList.map((c,i) =>
+    `<div class="crew-tag">${c.name} — ${c.role} <span class="crew-tag-remove" onclick="removeCrew(${i})">×</span></div>`).join('');
+}
+function renderCastTags() {
+  document.getElementById('cast-tags').innerHTML = castList.map((c,i) =>
+    `<div class="crew-tag">${c.name}${c.char?' as '+c.char:''} <span class="crew-tag-remove" onclick="removeCast(${i})">×</span></div>`).join('');
+}
+function removeCrew(i) { crewList.splice(i,1); renderCrewTags(); }
+function removeCast(i) { castList.splice(i,1); renderCastTags(); }
+
+function handleSubmit() {
+  showToast('Film submitted for review! We\'ll be in touch within 48h.');
+  crewList = []; castList = [];
+  renderCrewTags(); renderCastTags();
+}
+
+// ── MODAL ──
+function openModal() { document.getElementById('modal-overlay').classList.add('open'); }
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+function switchTab(tab, btn) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('modal-signin').style.display = tab === 'signin' ? 'flex' : 'none';
+  document.getElementById('modal-signup').style.display = tab === 'signup' ? 'flex' : 'none';
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// keyboard shortcut
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── BOOT ──
+initHome();
+</script>
+</body>
+</html>
